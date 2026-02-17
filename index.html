@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบตรวจเช็คความสุข ม.2/1</title>
+    <style>
+        /* Global Styles */
+        body {
+            font-family: 'Kanit', sans-serif;
+            background-color: #121212; /* Dark Mode Background */
+            color: #e0e0e0;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Header & Logo */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .school-logo {
+            width: 200px; /* ปรับขนาดโลโก้ที่นี่ */
+            height: auto;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.2));
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            color: #888;
+            font-size: 1rem;
+        }
+
+        /* Main Container */
+        .container {
+            background-color: #1e1e1e;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            width: 90%;
+            max-width: 500px;
+            margin-bottom: 50px;
+            border: 1px solid #333;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #bb86fc; /* ม่วงเท่ๆ สไตล์ Dark Mode */
+        }
+
+        input[type="text"], select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #333;
+            background-color: #2c2c2c;
+            color: white;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #bb86fc;
+        }
+
+        /* Emoji Selection */
+        .mood-options {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+
+        .mood-item {
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+            flex: 1;
+        }
+
+        .mood-item:hover {
+            transform: scale(1.2);
+        }
+
+        .mood-item span {
+            font-size: 2.5rem;
+            display: block;
+        }
+
+        .mood-item p {
+            font-size: 0.8rem;
+            margin-top: 5px;
+        }
+
+        /* Button */
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background-color: #bb86fc;
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 20px;
+        }
+
+        .btn-submit:hover {
+            background-color: #9965f4;
+        }
+
+        footer {
+            margin-top: auto;
+            padding: 20px;
+            font-size: 0.8rem;
+            color: #555;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <img src="https://img2.pic.in.th/logo-253x300-1.png" alt="School Logo" class="school-logo">
+        <h1>ระบบตรวจเช็คความสุขประจำวัน</h1>
+        <p class="subtitle">นักเรียนชั้นมัธยมศึกษาปีที่ 2/1</p>
+    </header>
+
+    <div class="container">
+        <form id="happinessForm">
+            <div class="form-group">
+                <label for="studentName">ชื่อ-นามสกุล</label>
+                <input type="text" id="studentName" placeholder="กรอกชื่อของคุณ" required>
+            </div>
+
+            <div class="form-group">
+                <label for="studentId">เลขที่</label>
+                <input type="text" id="studentId" placeholder="เช่น 01" required>
+            </div>
+
+            <div class="form-group">
+                <label>วันนี้คุณรู้สึกอย่างไร?</label>
+                <div class="mood-options">
+                    <div class="mood-item">
+                        <span>🤩</span>
+                        <p>ดีมาก</p>
+                    </div>
+                    <div class="mood-item">
+                        <span>😊</span>
+                        <p>มีความสุข</p>
+                    </div>
+                    <div class="mood-item">
+                        <span>😐</span>
+                        <p>เฉยๆ</p>
+                    </div>
+                    <div class="mood-item">
+                        <span>😟</span>
+                        <p>กังวล</p>
+                    </div>
+                    <div class="mood-item">
+                        <span>😢</span>
+                        <p>เศร้า</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="message">อยากบอกอะไรคุณครูไหม?</label>
+                <input type="text" id="message" placeholder="พิมพ์ข้อความที่นี่...">
+            </div>
+
+            <button type="submit" class="btn-submit">บันทึกข้อมูล</button>
+        </form>
+    </div>
+
+    <footer>
+        &copy; 2024 ม.2/1 Happiness Tracker - สร้างด้วยความภูมิใจ
+    </footer>
+
+</body>
+</html>
